@@ -1,6 +1,8 @@
-# Forma Commerce — Order Console
+# stockwise-orders-console
 
 A browser-based operations console for phone orders, product availability, and order fulfilment. The application stores inventory and orders in Neon Postgres and performs all stock and status changes in transactional server-side code. It intentionally has no login, payments, or deployment-specific requirements.
+
+![Stockwise Orders Console project preview](public/project-img.png)
 
 ## Requirements
 
@@ -18,7 +20,7 @@ For a local checkout, set `DATABASE_URL` in `.env.development.local` or in your 
 psql "$DATABASE_URL" -f lib/db/setup.sql
 ```
 
-In this v0 workspace, Neon is already connected and the schema and seed catalogue have been applied to its database. No database secret is stored in source control.
+The schema and seed catalogue must be applied to the database before starting the app. No database secret is stored in source control.
 
 ## Run locally
 
@@ -27,7 +29,7 @@ pnpm install
 pnpm dev
 ```
 
-Open the local URL printed by Next.js. In v0, the project uses the connected Neon `DATABASE_URL` automatically.
+Open the local URL printed by Next.js. The app connects using the configured `DATABASE_URL`.
 
 ## Tests
 
@@ -54,3 +56,5 @@ The tests create uniquely named temporary products and orders in the configured 
 2. Search order references or customer names in **Recent orders**, and narrow the list with the status filter.
 3. Open an order row to view its customer, items, quantities, total, and current status. Move a placed order to packed and a packed order to shipped, or cancel it while it is placed or packed.
 4. Review current availability in **Inventory**. The stock snapshot highlights low and unavailable products.
+
+# Made with ❤ by [Pranjal Agarwal](https://github.com/Pranjal360Agarwal).
